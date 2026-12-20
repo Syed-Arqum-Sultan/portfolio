@@ -49,6 +49,103 @@ export const Projects = () => {
 
     const projects = [
         {
+            title: "AI Support Assistant Chatbot",
+            description: "Customer support chatbot at eZhire. Support chats are gradually moving from human agents to the bot, while agents keep the complex cases. Private, company project.",
+            fullDescription: "",
+            tags: ["FastAPI", "LangGraph", "LLM"],
+            challenge: "Move customer support chats from human agents to a bot step by step, without losing quality on the complex cases.",
+            journey: "Built the support assistant and led its migration to FastAPI and LangGraph.",
+            victory: "Support chats are being shifted onto the bot gradually, with human agents still handling the complex cases.",
+            features: [
+                "Handles customer support chats at eZhire",
+                "Human agents keep complex cases",
+                "Migrated to FastAPI and LangGraph under my lead"
+            ],
+            technologies: ["Python", "FastAPI", "LangGraph", "LLM"],
+        },
+        {
+            title: "Luna: AI Sales Chatbot",
+            description: "AI sales chatbot at eZhire built on FastAPI and LangGraph with FAISS-based RAG, a 6-way query classifier and human escalation. Private, company project.",
+            fullDescription: "",
+            tags: ["FastAPI", "LangGraph", "RAG", "FAISS"],
+            features: [
+                "6-way query classifier",
+                "Multi-country and multi-city pricing integration",
+                "Slot-filling conversations",
+                "LLM response evaluator",
+                "Escalation to a human"
+            ],
+            technologies: ["Python", "FastAPI", "LangGraph", "FAISS", "RAG"],
+        },
+        {
+            title: "Enterprise Engineering Brain",
+            description: "RAG platform that generates enterprise-grounded technical documentation from Jira requirements. Private, company project.",
+            fullDescription: "",
+            tags: ["FastAPI", "ChromaDB", "RAG", "OpenAI"],
+            features: [
+                "Reads requirements from Jira",
+                "Retrieves enterprise context with ChromaDB and OpenAI embeddings",
+                "Generates technical documentation grounded in that context"
+            ],
+            technologies: ["Python", "FastAPI", "ChromaDB", "OpenAI Embeddings", "RAG", "Jira"],
+        },
+        {
+            title: "sandboxd",
+            description: "Self-hosted service that runs untrusted code from AI agents in isolated sandboxes over a JSON HTTP API. Early stage: Docker backend is next.",
+            fullDescription: "",
+            tags: ["Go", "AI Agents", "Sandboxing"],
+            features: [
+                "JSON HTTP API to create sandboxes, run commands and tear them down",
+                "Pluggable isolation backends behind one Go interface",
+                "Request size limits, strict JSON decoding and server-side timeout caps",
+                "Tests and CI on GitHub Actions"
+            ],
+            technologies: ["Go", "HTTP API", "GitHub Actions"],
+            links: [{ label: "GitHub repo", href: "https://github.com/syed-arqum-sultan/sandboxd" }],
+        },
+        {
+            title: "ScaleEats",
+            description: "Food-delivery backend built as a modular monolith, with idempotent orders, a transactional outbox, payment webhooks and delivery dispatch.",
+            fullDescription: "",
+            tags: ["Django", "DRF", "Celery", "PostgreSQL"],
+            features: [
+                "Bounded contexts: identity, catalog, ordering, payments, dispatch, notifications",
+                "Idempotent order creation and outbox events",
+                "JWT auth, OpenAPI docs, health and metrics endpoints",
+                "Docker Compose, Kubernetes and Terraform starting points",
+                "Architecture write-ups on trade-offs and scaling"
+            ],
+            technologies: ["Python", "Django", "DRF", "PostgreSQL", "Redis", "Celery", "RabbitMQ", "Docker"],
+            links: [{ label: "GitHub repo", href: "https://github.com/syed-arqum-sultan/backendscalesystems" }],
+        },
+        {
+            title: "ELD Trip Planner",
+            description: "Plans a route between pickup and dropoff on a map and generates ELD log sheets for the trip.",
+            fullDescription: "",
+            tags: ["Next.js", "Django", "Leaflet"],
+            features: [
+                "Pickup and dropoff route calculation",
+                "Map view with OpenStreetMap tiles via Leaflet",
+                "Generated ELD log sheets",
+                "Django backend with a separate Next.js frontend"
+            ],
+            technologies: ["Next.js", "React", "TypeScript", "Leaflet", "Django", "Tailwind CSS"],
+            links: [{ label: "GitHub repo", href: "https://github.com/syed-arqum-sultan/eld-trip-planner" }],
+        },
+        {
+            title: "Rebel: Shopify Store",
+            description: "My own optical and watches store on Shopify, built on the Horizon theme with custom sections.",
+            fullDescription: "",
+            tags: ["Shopify", "Liquid", "E-commerce"],
+            features: [
+                "Custom theme sections for the storefront",
+                "Built on Shopify's Horizon theme",
+                "Theme code kept in a public repo"
+            ],
+            technologies: ["Shopify", "Liquid", "JavaScript", "CSS"],
+            links: [{ label: "Theme repo", href: "https://github.com/syed-arqum-sultan/rebel-shopify-main" }],
+        },
+        {
             title: "Car Rental Platform",
             description: "Built a peer-to-peer car rental system with real-time availability and booking conflict prevention. Designed dynamic pricing and vendor-based booking workflows.",
             fullDescription: "The Challenge: Building a scalable peer-to-peer car rental platform requiring real-time availability checks, dynamic pricing, and secure vendor flows. The Journey: I architected a complete solution with dynamic pricing, conflict prevention, and OTP-based authentication. The Victory: A robust, high-availability platform successfully managing complex bookings seamlessly.",
@@ -102,7 +199,7 @@ export const Projects = () => {
         <>
             <section ref={sectionRef} id="projects" className="py-20 bg-slate-900">
                 <div className="container mx-auto px-6">
-                    <SectionHeading title="The Challenges" subtitle="Every great developer faces epic quests. Here are mine—and how I conquered them." />
+                    <SectionHeading title="The Challenges" subtitle="Every great developer faces epic quests. Here are mine, from production AI systems to open-source side projects." />
 
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto" style={{ perspective: '1000px' }}>
                         {projects.map((project, index) => (
@@ -113,11 +210,19 @@ export const Projects = () => {
                                 onClick={() => setSelectedProject(index)}
                             >
                                 <div className="h-48 bg-slate-700 overflow-hidden relative">
-                                    <img
-                                        src={project.image}
-                                        alt={project.title}
-                                        className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
-                                    />
+                                    {project.image ? (
+                                        <img
+                                            src={project.image}
+                                            alt={project.title}
+                                            className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
+                                        />
+                                    ) : (
+                                        <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-slate-800 via-slate-700 to-emerald-900/60 group-hover:scale-110 transition-transform duration-300">
+                                            <span className="text-5xl font-bold text-primary/80 tracking-tight">
+                                                {project.tags[0]}
+                                            </span>
+                                        </div>
+                                    )}
                                     <div className="absolute inset-0 bg-gradient-to-t from-slate-900 via-transparent to-transparent opacity-60" />
                                 </div>
                                 <div className="p-6">
@@ -138,7 +243,7 @@ export const Projects = () => {
                                             setSelectedProject(index);
                                         }}
                                     >
-                                        Read The Story
+                                        {project.challenge ? 'Read The Story' : 'View Details'}
                                     </Button>
                                 </div>
                             </div>
