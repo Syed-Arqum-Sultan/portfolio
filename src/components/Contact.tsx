@@ -41,7 +41,7 @@ export const Contact = () => {
                 setStatus('error');
                 setErrorMessage(data.message || 'Something went wrong. Please try again.');
             }
-        } catch (error) {
+        } catch {
             setStatus('error');
             setErrorMessage('Failed to send message. Please try again later.');
         }

@@ -1,5 +1,5 @@
 import { motion, AnimatePresence } from 'framer-motion';
-// import { useEffect, useRef } from 'react';
+import { useEffect } from 'react';
 import { FaTimes, FaFlag, FaRoute, FaTrophy } from 'react-icons/fa';
 
 interface ProjectModalProps {
@@ -10,17 +10,30 @@ interface ProjectModalProps {
         description: string;
         fullDescription: string;
         tags: string[];
-        image: string;
+        image?: string;
         challenge?: string;
         journey?: string;
         victory?: string;
         features: string[];
         technologies: string[];
-        challenges: string[];
+        challenges?: string[];
+        links?: { label: string; href: string }[];
     } | null;
 }
 
 export const ProjectModal = ({ isOpen, onClose, project }: ProjectModalProps) => {
+    useEffect(() => {
+        if (!isOpen) return;
+        const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose(); };
+        window.addEventListener('keydown', onKey);
+        const prev = document.body.style.overflow;
+        document.body.style.overflow = 'hidden';
+        return () => {
+            window.removeEventListener('keydown', onKey);
+            document.body.style.overflow = prev;
+        };
+    }, [isOpen, onClose]);
+
     if (!project) return null;
 
     return (
@@ -52,6 +65,7 @@ export const ProjectModal = ({ isOpen, onClose, project }: ProjectModalProps) =>
                             <div className="sticky top-0 bg-slate-900 border-b border-slate-800 p-6 flex justify-between items-center z-10">
                                 <h2 className="text-3xl font-bold text-slate-100">{project.title}</h2>
                                 <button
+                                    aria-label="Close"
                                     onClick={onClose}
                                     className="text-slate-400 hover:text-primary transition-colors text-2xl"
                                 >
@@ -62,11 +76,28 @@ export const ProjectModal = ({ isOpen, onClose, project }: ProjectModalProps) =>
                             {/* Content */}
                             <div className="p-6">
                                 {/* Image */}
-                                <img
-                                    src={project.image}
-                                    alt={project.title}
-                                    className="w-full h-64 object-cover rounded-xl mb-8"
-                                />
+                                {project.image && (
+                                    <img
+                                        src={project.image}
+                                        alt={project.title}
+                                        className="w-full h-64 object-cover rounded-xl mb-8"
+                                    />
+                                )}
+                                {project.links && project.links.length > 0 && (
+                                    <div className="flex flex-wrap gap-3 mb-8">
+                                        {project.links.map((l) => (
+                                            <a
+                                                key={l.href}
+                                                href={l.href}
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                className="px-4 py-2 rounded-lg border border-primary text-primary hover:bg-primary/10 transition-colors"
+                                            >
+                                                {l.label} ↗
+                                            </a>
+                                        ))}
+                                    </div>
+                                )}
 
                                 {/* Story Arc */}
                                 {project.challenge && project.journey && project.victory && (
@@ -129,10 +160,11 @@ export const ProjectModal = ({ isOpen, onClose, project }: ProjectModalProps) =>
                                 </div>
 
                                 {/* Technical Challenges */}
+                                {project.challenges && project.challenges.length > 0 && (
                                 <div>
                                     <h3 className="text-xl font-bold text-slate-200 mb-3">Technical Obstacles Overcome</h3>
                                     <ul className="space-y-2">
-                                        {project.challenges.map((challenge, i) => (
+                                        {project.challenges?.map((challenge, i) => (
                                             <li key={i} className="text-slate-400 flex items-start">
                                                 <span className="text-primary mr-2">•</span>
                                                 {challenge}
@@ -140,6 +172,7 @@ export const ProjectModal = ({ isOpen, onClose, project }: ProjectModalProps) =>
                                         ))}
                                     </ul>
                                 </div>
+                                )}
                             </div>
                         </div>
                     </motion.div>
