@@ -2,7 +2,7 @@
 
 Personal portfolio site: about, journey, skills, impact and project case studies.
 
-**Live:** https://portfolio-psi-bay-jbtld4nfz9.vercel.app
+**Live:** https://portfolio-syed-arqum-sultan.vercel.app
 
 ## Stack
 
