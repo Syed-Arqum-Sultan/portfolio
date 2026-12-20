@@ -130,7 +130,10 @@ export const Projects = () => {
                 "Django backend with a separate Next.js frontend"
             ],
             technologies: ["Next.js", "React", "TypeScript", "Leaflet", "Django", "Tailwind CSS"],
-            links: [{ label: "GitHub repo", href: "https://github.com/syed-arqum-sultan/eld-trip-planner" }],
+            links: [
+                { label: "Live demo", href: "https://eld-trip-planner-lilac-xi.vercel.app/" },
+                { label: "GitHub repo", href: "https://github.com/syed-arqum-sultan/eld-trip-planner" },
+            ],
         },
         {
             title: "Rebel: Shopify Store",
